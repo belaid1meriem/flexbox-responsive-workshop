@@ -6,3 +6,43 @@ a { color: inherit; text-decoration: none; }
 .tracks { padding: 3rem 2rem; }
 .tracks h2 { margin-bottom: 1.5rem; }
 footer { padding: 1.5rem; text-align: center; opacity: .7; }
+
+
+.hero{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;  
+}
+
+.links{
+    display: flex;
+    gap: 12px;
+}
+
+.cards{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card{
+    flex: 1;
+    max-width: 400px;
+}
+
+
+@media (min-width: 768px) {
+    .cards{
+        flex-direction: row;
+    }
+}
