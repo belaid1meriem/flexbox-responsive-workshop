@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Flexbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #0b0b2b; color: #fff; line-height: 1.6; padding: 2rem 1rem 4rem; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; color: #6ee7f0; margin-bottom: .5rem; }
+  h2 { margin: 3rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid #2a2a55; }
+  h2 span { color: #6ee7f0; font-family: ui-monospace, monospace; }
+  p { margin: .5rem 0; color: #cfd2ff; }
+  code { background: #1b1b3a; color: #6ee7f0; padding: .1rem .4rem; border-radius: 4px; }
+  ul { margin: .5rem 0 .5rem 1.25rem; color: #cfd2ff; }
+
+  /* ---------- Try-it widget ---------- */
+  .options { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .75rem; }
+  .options button {
+    font: inherit; font-family: ui-monospace, monospace; font-size: .9rem;
+    background: #1b1b3a; color: #fff; border: 1px solid #3a3a75;
+    padding: .4rem .8rem; border-radius: 6px; cursor: pointer;
+  }
+  .options button:hover { border-color: #6ee7f0; }
+  .options button.active { background: #6ee7f0; color: #0b0b2b; font-weight: 700; }
+
+  .demo { border: 2px dashed #3a3a75; border-radius: 10px; padding: 10px; min-height: 220px; background: #12123a; }
+  .demo div { background: #6ee7f0; color: #0b0b2b; font-weight: 700; padding: 1rem; border-radius: 8px; min-width: 70px; text-align: center; }
+  .demo div:nth-child(2n) { background: #a78bfa; }
+  .demo div:nth-child(3n) { background: #86efac; }
+
+  pre { background: #05051a; color: #6ee7f0; padding: 1rem; border-radius: 8px; margin-top: .75rem; font-size: .9rem; overflow-x: auto; }
+
+  /* ---------- Section 1: the problem ---------- */
+  .box { background: #1b1b3a; padding: 1rem; border-radius: 8px; margin-top: .75rem; }
+  .before div, .after div { background: #6ee7f0; color: #0b0b2b; padding: 1rem; border-radius: 6px; margin: 4px 0; font-weight: 700; }
+  .after { display: flex; gap: 10px; }
+  .after div { flex: 1; margin: 0; text-align: center; }
+
+  /* ---------- Starting point for every demo ---------- */
+  .demo { display: flex; }                 /* <-- the one line that turns Flexbox on */
+  .demo.wrap div { width: 150px; }         /* wide items so wrapping is visible */
+  .demo.items div { width: 100px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>CSS Flexbox</h1>
+<p>Flexible Box Layout: the easiest way to arrange items in a row or a column.</p>
+
+<!-- ======================================================= -->
+<h2>1. Why Flexbox?</h2>
+<p>Without Flexbox, block elements stack on top of each other. To put them side by side you needed floats, inline-block, or percentage hacks.</p>
+
+<div class="box before">
+  <p>Normal flow: every <code>div</code> takes a full line</p>
+  <div>1</div><div>2</div><div>3</div>
+</div>
+
+<p style="margin-top:1rem">With Flexbox: one line on the parent.</p>
+<div class="box after">
+  <div>1</div><div>2</div><div>3</div>
+</div>
+<pre>.container {
+  display: flex;
+}</pre>
+
+<p>A flexbox has two parts:</p>
+<ul>
+  <li><b>Flex container</b>: the parent that has <code>display: flex</code></li>
+  <li><b>Flex items</b>: its <u>direct</u> children</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2><span>display</span>: flex</h2>
+<p>Turns an element into a flex container. Its children become flex items and are laid out in a row by default. Everything below is built on this.</p>
+<div class="demo" style="min-height:0"><div>1</div><div>2</div><div>3</div></div>
+<pre>.container {
+  display: flex;
+}</pre>
+
+<!-- ======================================================= -->
+<h2><span>flex-direction</span></h2>
+<p>Sets the <b>main axis</b>: the direction items are placed in.</p>
+<ul>
+  <li><code>row</code> (default): left to right</li>
+  <li><code>column</code>: top to bottom</li>
+  <li><code>row-reverse</code> / <code>column-reverse</code>: reversed order</li>
+</ul>
+<div class="try">
+  <div class="options" data-prop="flex-direction" data-values="row|column|row-reverse|column-reverse"></div>
+  <div class="demo"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+<!-- ======================================================= -->
+<!-- ======================================================= -->
+<h2><span>justify-content</span></h2>
+<p>Aligns items along the <b>main axis</b> (horizontal when <code>flex-direction: row</code>).</p>
+<div class="try">
+  <div class="options" data-prop="justify-content" data-values="flex-start|center|flex-end|space-between|space-around|space-evenly"></div>
+  <div class="demo items"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+<!-- ======================================================= -->
+<h2><span>align-items</span></h2>
+<p>Aligns items along the <b>cross axis</b> (vertical when <code>flex-direction: row</code>). The container needs some height to see the effect.</p>
+<div class="try">
+  <div class="options" data-prop="align-items" data-values="stretch|flex-start|center|flex-end"></div>
+  <div class="demo items"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+<h3 style="margin-top:2rem">Center anything (the famous trick)</h3>
+<div class="demo items" style="justify-content:center; align-items:center; min-height:160px"><div>Centered</div></div>
+<pre>.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}</pre>
+
+<h3 style="margin-top:2rem">Axes swap with flex-direction</h3>
+<p>With <code>flex-direction: column</code>, <code>justify-content</code> works vertically and <code>align-items</code> works horizontally. Go back to the <code>flex-direction</code> demo and combine them.</p>
+
+<!-- ======================================================= -->
+<h2><span>gap</span></h2>
+<p>Space between items. No more margins on every element.</p>
+<div class="try">
+  <div class="options" data-prop="gap" data-values="0|10px|30px|60px"></div>
+  <div class="demo items"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+<!-- ======================================================= -->
+<h2>Flex items properties</h2>
+<p>Now we set properties on the <b>children</b> instead of the container.</p>
+
+<h2 style="border:0;margin-top:1rem"><span>flex-grow</span></h2>
+<p>How much of the free space an item takes. Default is <code>0</code> (don't grow). Applied to item 2 below.</p>
+<div class="try">
+  <div class="options" data-item="2" data-prop="flex-grow" data-values="0|1|2|5"></div>
+  <div class="demo items"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+<h2 style="border:0;margin-top:2rem"><span>flex</span> shorthand</h2>
+<p><code>flex: 1</code> on all items = equal width columns that share the space.  Very common for cards.</p>
+<div class="try">
+  <div class="options" data-item="all" data-prop="flex" data-values="none|1"></div>
+  <div class="demo items"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+
+<h2 style="border:0;margin-top:2rem"><span>align-self</span></h2>
+<p>Overrides <code>align-items</code> for one single item. Applied to item 2 below.</p>
+<div class="try">
+  <div class="options" data-item="2" data-prop="align-self" data-values="auto|flex-start|center|flex-end|stretch"></div>
+  <div class="demo items"><div>1</div><div>2</div><div>3</div></div>
+  <pre></pre>
+</div>
+
+<!-- ======================================================= -->
+
+</main>
+
+<script>
+  // Builds the buttons, applies the chosen value live, and prints the matching CSS.
+  document.querySelectorAll('.try').forEach(function (box) {
+    var ctl  = box.querySelector('.options');
+    var demo = box.querySelector('.demo');
+    var code = box.querySelector('pre');
+    var prop = ctl.dataset.prop;
+    var item = ctl.dataset.item;                      // undefined = container
+    var values = ctl.dataset.values.split('|');
+
+    function apply(value, btn) {
+      ctl.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      var targets = !item ? [demo]
+                  : item === 'all' ? demo.children
+                  : [demo.children[item - 1]];
+      Array.from(targets).forEach(function (el) { el.style[prop] = value; });
+
+      code.textContent = !item
+        ? '.container {\n  display: flex;\n  ' + prop + ': ' + value + ';\n}'
+        : item === 'all'
+        ? '.item {\n  ' + prop + ': ' + value + ';\n}'
+        : '.item:nth-child(' + item + ') {\n  ' + prop + ': ' + value + ';\n}';
+    }
+
+    values.forEach(function (v, i) {
+      var b = document.createElement('button');
+      b.textContent = prop + ': ' + v;
+      b.onclick = function () { apply(v, b); };
+      ctl.appendChild(b);
+      if (i === 0) apply(v, b);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Section 2 of this page: without this line, phones pretend to be ~980px wide -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Web Design</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #0b0b2b; color: #fff; line-height: 1.6; padding: 4rem 1rem 4rem; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; color: #6ee7f0; margin-bottom: .5rem; }
+  h2 { margin: 3rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid #2a2a55; }
+  h2 span { color: #6ee7f0; font-family: ui-monospace, monospace; }
+  p { margin: .5rem 0; color: #cfd2ff; }
+  code { background: #1b1b3a; color: #6ee7f0; padding: .1rem .4rem; border-radius: 4px; }
+  ul { margin: .5rem 0 .5rem 1.25rem; color: #cfd2ff; }
+  pre { background: #05051a; color: #6ee7f0; padding: 1rem; border-radius: 8px; margin-top: .75rem; font-size: .9rem; overflow-x: auto; }
+  .tip { background: #1b1b3a; border-left: 4px solid #6ee7f0; padding: .75rem 1rem; border-radius: 6px; margin-top: 1rem; color: #cfd2ff; }
+
+  /* Live window width indicator (stays on top while you resize) */
+  #width-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    background: #6ee7f0; color: #0b0b2b; font-weight: 700; text-align: center;
+    padding: .35rem; font-family: ui-monospace, monospace;
+  }
+
+
+  /* ---------- Section 4: media queries demo ---------- */
+  .mq-demo { display: flex; flex-direction: column; gap: 10px; border: 2px dashed #3a3a75; border-radius: 10px; padding: 10px; background: #12123a; }
+  .mq-demo div { background: #6ee7f0; color: #0b0b2b; font-weight: 700; padding: 1rem; border-radius: 8px; text-align: center; }
+  .mq-demo div:nth-child(2) { background: #a78bfa; }
+  .mq-demo div:nth-child(3) { background: #86efac; }
+  .mq-status { margin-top: 10px; padding: .75rem; border-radius: 8px; text-align: center; font-weight: 700; background: #ef4444; color: #fff; }
+  .mq-status::after { content: "Mobile: width < 600px"; }
+
+  @media (min-width: 600px) {
+    .mq-demo { flex-direction: row; }
+    .mq-demo div { flex: 1; }
+    .mq-status { background: #f59e0b; color: #0b0b2b; }
+    .mq-status::after { content: "Tablet: width ≥ 600px"; }
+  }
+  @media (min-width: 900px) {
+    .mq-status { background: #22c55e; color: #0b0b2b; }
+    .mq-status::after { content: "Desktop: width ≥ 900px"; }
+  }
+
+  /* ---------- Section 4: images demo ---------- */
+  .resizable { resize: horizontal; overflow: auto; width: 100%; max-width: 100%; min-width: 150px; border: 2px dashed #3a3a75; border-radius: 10px; padding: 10px; background: #12123a; }
+  .resizable img { display: block; }
+  .bad img  { width: 600px; }                      /* fixed: overflows */
+  .good img { max-width: 100%; height: auto; }     /* responsive */
+  .buttons { display: flex; gap: .5rem; margin: 1rem 0 .75rem; }
+  .buttons button { font: inherit; font-family: ui-monospace, monospace; font-size: .9rem; background: #1b1b3a; color: #fff; border: 1px solid #3a3a75; padding: .4rem .8rem; border-radius: 6px; cursor: pointer; }
+  .buttons button.active { background: #6ee7f0; color: #0b0b2b; font-weight: 700; }
+
+  /* ---------- Section 5: video demo ---------- */
+  .video-box { width: 100%; max-width: 600px; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #1b1b3a, #3a2a75); border-radius: 10px; display: grid; place-items: center; font-size: 3rem; }
+</style>
+</head>
+<body>
+
+<div id="width-bar">Window width: <span id="w">…</span>px</div>
+
+<main>
+
+<h1>Responsive Web Design</h1>
+<p>Make your page look good on every screen: phone, tablet, laptop. <b>Resize this window and watch the bar at the top.</b></p>
+
+<!-- ======================================================= -->
+<h2>1. What is Responsive Web Design?</h2>
+<p>One page that <b>adapts</b> to the size of the screen, instead of building a separate site for each device.</p>
+<p>It is built from 3 ingredients:</p>
+<ul>
+  <li><b>Viewport meta tag</b>: tells the phone to use its real width</li>
+  <li><b>Media queries</b>: different CSS for different screen sizes</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2>2. The <span>viewport</span> meta tag</h2>
+<p>Add this to the <code>&lt;head&gt;</code> of <b>every</b> page:</p>
+<pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</pre>
+<ul>
+  <li><code>width=device-width</code>: use the real screen width of the device</li>
+  <li><code>initial-scale=1</code>: no zoom at the start</li>
+</ul>
+<p>Without it, a phone pretends to be about 980px wide and shrinks your whole page to fit.</p>
+<div class="tip"><b>Try it:</b> open Chrome DevTools → device toolbar (<code>Ctrl+Shift+M</code>), pick a phone, then remove this meta tag from the code and reload.</div>
+
+
+<!-- ======================================================= -->
+<h2>3. <span>Media queries</span></h2>
+<p>Apply CSS only when a condition is true, usually the screen width.</p>
+<pre>@media (min-width: 600px) {
+  /* these rules apply when the screen is 600px or wider */
+}</pre>
+
+<p><b>Mobile first:</b> write the phone styles as the default, then use <code>min-width</code> to add changes as the screen gets bigger.</p>
+
+<div class="mq-demo">
+  <div>1</div><div>2</div><div>3</div>
+</div>
+<div class="mq-status"></div>
+
+<pre>.container {
+  display: flex;
+  flex-direction: column;      /* default = mobile: stacked */
+}
+
+@media (min-width: 600px) {
+  .container { flex-direction: row; }    /* tablet and up: side by side */
+}
+
+@media (min-width: 900px) {
+  /* desktop and up */
+}</pre>
+
+<div class="tip"><b>Breakpoints:</b> choose them where <i>your design</i> starts to look bad, not by device names. Common starting points: 600px and 900px.</div>
+
+<!-- ======================================================= -->
+<h2>4. Responsive <span>images</span></h2>
+<p>A big image can overflow its container on small screens. Two lines fix it:</p>
+<pre>img {
+  max-width: 100%;   /* never wider than the container */
+  height: auto;      /* keep the proportions */
+}</pre>
+
+<p><b>Try it:</b> pick a version, then <b>drag the bottom-right corner</b> of the dashed box to make it narrower.</p>
+<div class="buttons">
+  <button id="btn-bad">width: 600px</button>
+  <button id="btn-good" class="active">max-width: 100%</button>
+</div>
+<div class="resizable good" id="img-box">
+  <img alt="Sample image" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%236ee7f0'/%3E%3Ccircle cx='470' cy='80' r='45' fill='%23a78bfa'/%3E%3Cpath d='M0 300 L170 120 L290 240 L400 150 L600 300Z' fill='%230b0b2b'/%3E%3Ctext x='24' y='50' font-family='sans-serif' font-size='28' font-weight='700' fill='%230b0b2b'%3E600 x 300 image%3C/text%3E%3C/svg%3E">
+</div>
+<pre id="img-code"></pre>
+
+<!-- ======================================================= -->
+<h2>5. Responsive <span>videos</span></h2>
+<p>Same idea as images. For a <code>&lt;video&gt;</code>:</p>
+<pre>video {
+  max-width: 100%;
+  height: auto;
+}</pre>
+<p>For embedded videos (YouTube <code>&lt;iframe&gt;</code>), use <code>aspect-ratio</code> so the height follows the width:</p>
+<pre>iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}</pre>
+<p>Live example: the box keeps its 16:9 shape as you resize the window.</p>
+<div class="video-box">▶</div>
+
+<!-- ======================================================= -->
+</main>
+
+<script>
+  // Live window width
+  var w = document.getElementById('w');
+  function showWidth() { w.textContent = window.innerWidth; }
+  showWidth();
+  window.addEventListener('resize', showWidth);
+
+  // Flexible sizes demo: fixed px vs % vs max-width
+  var sizeBox = document.getElementById('size-box');
+  var sizeBtns = document.getElementById('size-btns');
+  var sizeCode = document.getElementById('size-code');
+  var sizeOptions = [
+    { label: 'width: 600px',  css: 'width: 600px;' },
+    { label: 'width: 50%',    css: 'width: 50%;' },
+    { label: 'max-width: 600px', css: 'width: 100%; max-width: 600px;' }
+  ];
+  sizeOptions.forEach(function (o, i) {
+    var b = document.createElement('button');
+    b.textContent = o.label;
+    b.onclick = function () {
+      sizeBtns.querySelectorAll('button').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      sizeBox.style.cssText = o.css;
+      sizeCode.textContent = '.box {\n  ' + o.css.split('; ').join(';\n  ').replace(/;;$/, ';') + '\n}';
+    };
+    sizeBtns.appendChild(b);
+    if (i === 0) b.click();
+  });
+
+  // Image demo: switch between fixed and responsive
+  var box = document.getElementById('img-box');
+  var bad = document.getElementById('btn-bad');
+  var good = document.getElementById('btn-good');
+  var code = document.getElementById('img-code');
+
+  function setMode(isGood) {
+    box.className = 'resizable ' + (isGood ? 'good' : 'bad');
+    good.classList.toggle('active', isGood);
+    bad.classList.toggle('active', !isGood);
+    code.textContent = isGood
+      ? 'img {\n  max-width: 100%;\n  height: auto;\n}'
+      : 'img {\n  width: 600px;\n}';
+  }
+  bad.onclick = function () { setMode(false); };
+  good.onclick = function () { setMode(true); };
+  setMode(true);
+</script>
+</body>
+</html>
